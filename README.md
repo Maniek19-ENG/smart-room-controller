@@ -52,6 +52,16 @@ Running with the relay board and the motor:
 | LDR | 32 |
 | Light, fan, heater (PWM) | 18, 19, 21 |
 
+## Schematic
+
+![Schematic drawn in KiCad](docs/images/schematic.png)
+
+KiCad files and a PDF are in [hardware](hardware). This is revision 2, redrawn
+from the pins in the firmware, and KiCad's electrical check shows no errors. The
+prototype switched the motor through a relay board. The firmware sends 5 kHz
+PWM, which a relay cannot follow, so this version has a MOSFET with a flyback
+diode instead. I have not built that part yet.
+
 ## Building
 
 Arduino IDE with the ESP32 core 3.x and the DHT sensor library. Copy
